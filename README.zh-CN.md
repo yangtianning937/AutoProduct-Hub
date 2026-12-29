@@ -2,18 +2,56 @@
 
 [在线演示](https://yangtianning937.github.io/AutoProduct-Hub/) · [English](README.md) · [产品需求与验收](docs/PRD.md) · [架构、模型与流程](docs/ARCHITECTURE.md) · [产品数据来源](docs/SOURCES.md) · [测试](docs/TESTING.md) · [部署](docs/DEPLOYMENT.md)
 
-这是为海外汽车产品助理岗位制作的个人作品。我用澳洲公开车型资料，演示从版本核对、竞品比较、英文资料维护到反馈整理和需求跟踪的工作流程。
+**AutoProduct-Hub 是一套面向澳大利亚电动车市场的中英文产品管理工具。** 海外产品助理可以在这里核对不同版本的标配，整理英文卖点，并把模拟用户反馈转成有验收标准的产品需求。
 
-项目与 GWM、MG、BYD 及其他车企均无官方关联。车型样本覆盖 3 个车系、8 个版本，使用澳洲 2023 年历史标价，币种为澳元，未含上路费用。反馈、需求、责任角色和完成率均为演示数据。没有使用企业内部资料，也没有把演示结果当作业务成果。
+[直接对比三款车](https://yangtianning937.github.io/AutoProduct-Hub/#/comparison?ids=AU01,AU02,AU03) · [查看市场分析](https://yangtianning937.github.io/AutoProduct-Hub/#/market) · [阅读英文产品简报](https://yangtianning937.github.io/AutoProduct-Hub/#/documents)
 
-![真实运行截图，英文看板](docs/screenshots/dashboard.png)
+[![打开在线工作看板](docs/screenshots/dashboard.png)](https://yangtianning937.github.io/AutoProduct-Hub/#/)
 
-## 面试时可以这样演示
+## 为什么要把车型细分到版本？
 
-1. 在市场分析中选择 40,000 澳元预算，以 Dolphin Dynamic 为基准。按续航排序后，MG4 Excite 51 比它贵 100 澳元，标称续航多 10 公里。
-2. 打开车型对比，勾选只看差异。Dolphin Dynamic 的 360° 环视和盲区监测可以放进城市泊车场景的英文卖点。说明这是待验证的内容建议，不能直接代表消费者选择。
-3. 打开产品资料，给同一版本增加英文简报，查看新旧版本并下载 CSV。
-4. 新增一条模拟反馈，保存后重新打开，选择保存并转为需求。补充优先级与验收标准，逐步推进到已完成，再返回看板核对统计。
+以澳洲 MG4 为例，Excite 64 和 Essence 64 都标称配备 64 kWh 电池，但续航和标配不同。如果只按车系整理资料，就可能把高配版的功能写进入门版简报。这个项目把每份英文资料、反馈和需求都关联到具体版本。
+
+| 产品工作 | 项目中的处理方式 |
+| --- | --- |
+| 核对资料冲突 | Ora 标准版的早期报道同时出现 310 和 320 公里。项目采用澳洲手册的 310 公里，并在[来源核对表](docs/SOURCES.md)中写明理由。 |
+| 比较调价方案 | 在车型管理里修改价格后，可直接查看对比结果。市场分析始终保留原始的 8 个版本，便于复核。 |
+| 追踪修改过程 | 英文简报保留历次修订，关联需求可查到原反馈编号和状态变化。 |
+
+**数据范围** · 本项目为独立个人作品，采用澳洲公开规格和 2023 年历史标价，价格不含上路费用。反馈、需求和进度统计均为演示数据。项目与车企无官方关联，未使用企业内部资料。
+
+## 两个产品工作案例
+
+### 1. 预算 4 万澳元，城市用车简报应该突出什么？
+
+在[历史样本](docs/SOURCES.md)中，有三个版本符合上路费前 4 万澳元的预算。WLTP 续航指统一测试工况下的标称里程。
+
+| 澳洲版本 | 澳元标价 | WLTP 续航 | 360° 环视 | 盲区监测 |
+| --- | ---: | ---: | --- | --- |
+| BYD Dolphin Dynamic | 38,890 | 340 公里 | 标配 | 标配 |
+| MG4 Excite 51 | 38,990 | 350 公里 | 非标配 | 非标配 |
+| GWM Ora Standard Range | 39,990 | 310 公里 | 标配 | 标配 |
+
+MG4 比 Dolphin 贵 100 澳元，标称续航多 10 公里。如果简报针对狭窄车位泊车，我会把 Dolphin 的标配环视写在首段，将续航差异放进参数表。这个写法是否符合车主偏好，还需要用户验证。
+
+> **英文卖点示例**<br>
+> Parking in a tight spot? The Dolphin Dynamic’s standard 360° camera gives you a view around the car as you manoeuvre.
+
+打开[配置对比](https://yangtianning937.github.io/AutoProduct-Hub/#/comparison?ids=AU01,AU02,AU03)，勾选“只看差异”。再到[产品资料](https://yangtianning937.github.io/AutoProduct-Hub/#/documents)保存新版文案，导出包含历史版本的 CSV。
+
+### 2. 如何把一句充电反馈变成可验收的需求？
+
+打开[用户反馈](https://yangtianning937.github.io/AutoProduct-Hub/#/feedback)，搜索 **FB-102**。在这条模拟反馈中，车主插枪后无法判断车辆已经开始充电，还是在等预约时间。选择“保存并转为需求”，就能起草关联条目。
+
+| 字段 | 新需求示例 |
+| --- | --- |
+| 用户需要 | 确认车辆处于充电中、已预约还是已停止状态。 |
+| 改进方案 | 三种状态各用不同的图标和简短文字说明，支持中英文。 |
+| 验收标准 | 在中英文界面依次模拟三种状态。即使将画面切换为灰度，也能准确辨认当前状态。 |
+
+在[产品需求](https://yangtianning937.github.io/AutoProduct-Hub/#/requirements)里逐步推进该条目，回到[工作看板](https://yangtianning937.github.io/AutoProduct-Hub/#/)查看统计变化。系统演示的是需求跟踪过程，未连接真实车辆。
+
+![三款入门电动车的版本对比](docs/screenshots/comparison.png)
 
 ## 七个功能页面
 

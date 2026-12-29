@@ -2,18 +2,54 @@
 
 [Live demo](https://yangtianning937.github.io/AutoProduct-Hub/) · [简体中文](README.zh-CN.md) · [Product requirements](docs/PRD.md) · [Data sources](docs/SOURCES.md) · [Testing](docs/TESTING.md) · [Deployment](docs/DEPLOYMENT.md)
 
-An independent portfolio project for an overseas automotive product assistant role. It brings Australian EV specifications, competitor comparisons, English product briefs and a simulated feedback workflow into one bilingual workspace.
+**A bilingual product management workspace for the Australian EV market.** Compare variants, check the evidence behind a selling point and turn simulated feedback into a requirement with acceptance criteria.
 
-**Scope** — Three electric hatchbacks, eight variants and a historical 2023 Australian price sample. Prices are in AUD before on-road costs. The project has no affiliation with GWM, MG, BYD or any other manufacturer. Feedback, issue counts, requirements and progress are fictional demonstration data. No internal data or business results are claimed.
+[Compare three EVs](https://yangtianning937.github.io/AutoProduct-Hub/#/comparison?ids=AU01,AU02,AU03) · [Explore pricing](https://yangtianning937.github.io/AutoProduct-Hub/#/market) · [Read the English product briefs](https://yangtianning937.github.io/AutoProduct-Hub/#/documents)
 
-![Dashboard running in Chromium](docs/screenshots/dashboard.png)
+[![Open the live dashboard](docs/screenshots/dashboard.png)](https://yangtianning937.github.io/AutoProduct-Hub/#/)
 
-## A three-minute product walkthrough
+## Why compare individual variants?
 
-1. Open **Market analysis**. Set a budget of A$40,000, rank by range and select the BYD Dolphin Dynamic as the benchmark. The MG4 Excite 51 adds 10 km of rated range for A$100 more in this sample.
-2. Open **Comparison** and switch on **Differences only**. Consider why a 360° camera could matter in a city parking brief. Check the original pricing and equipment links before using the figures.
-3. In **Product docs**, revise an English selling point, inspect both versions and export the CSV.
-4. Add fictional **Feedback**, reopen it and choose **Save & create requirement**. Set the priority and acceptance criteria, then move the item from backlog through development and review. Check the dashboard after completion.
+A model name alone can lead to a misleading product brief. In the Australian MG4 sample, the Excite 64 and Essence 64 share a 64 kWh battery, but their rated ranges and standard equipment differ. Each brief, feedback item and requirement in AutoProduct-Hub refers to a specific variant.
+
+| Product task | How the project handles it |
+| --- | --- |
+| Check the market data | The [source notes](docs/SOURCES.md) explain why the Ora Standard Range uses the Australian brochure’s 310 km figure when an early review also reported 320 km. |
+| Explore a price change | Local edits appear in the comparison view. The market analysis keeps the original eight variants as a fixed benchmark. |
+| Keep a record of decisions | Product briefs retain earlier revisions. Linked requirements carry the feedback ID and a history of status changes. |
+
+**Data scope** · Independent portfolio project using public Australian specifications and 2023 list prices before on-road costs. All feedback and workflow metrics are fictional. The project has no manufacturer affiliation or access to internal company data.
+
+## Two product decisions to explore
+
+### 1. Which features belong in a city driving brief?
+
+With a budget of **A$40,000 before on-road costs**, three variants qualify in the [historical sample](docs/SOURCES.md). WLTP is a standard test cycle for rated driving range.
+
+| Australian variant | List price | WLTP range | 360° camera | Blind spot monitoring |
+| --- | ---: | ---: | --- | --- |
+| BYD Dolphin Dynamic | A$38,890 | 340 km | Standard | Standard |
+| MG4 Excite 51 | A$38,990 | 350 km | Not standard | Not standard |
+| GWM Ora Standard Range | A$39,990 | 310 km | Standard | Standard |
+
+The MG4 offers 10 km more rated range than the Dolphin for A$100 more. For a brief about parking in tight spaces, I would lead with the Dolphin’s camera and keep the range difference in the specification table. This is an editorial choice to test with drivers.
+
+> **Sample product copy**<br>
+> Parking in a tight spot? The Dolphin Dynamic’s standard 360° camera gives you a view around the car as you manoeuvre.
+
+[Open the comparison](https://yangtianning937.github.io/AutoProduct-Hub/#/comparison?ids=AU01,AU02,AU03) and select **Differences only**. Then open [Product docs](https://yangtianning937.github.io/AutoProduct-Hub/#/documents), save a revision and export the version history as CSV.
+
+### 2. How would you make a charging issue testable?
+
+Open [Feedback](https://yangtianning937.github.io/AutoProduct-Hub/#/feedback) and search for **FB-102**, a fictional report about a driver who cannot tell whether charging has started or is waiting for a timer. Choose **Save & create requirement** to draft a linked item.
+
+| Field | Example for the new requirement |
+| --- | --- |
+| User need | Tell whether the car is charging, scheduled to charge or stopped. |
+| Proposed change | Pair each state with a distinct icon and a short label in English and Chinese. |
+| Acceptance check | Switch between all three simulated states in both languages. Each state must remain identifiable in greyscale. |
+
+Move the item through [Requirements](https://yangtianning937.github.io/AutoProduct-Hub/#/requirements) and check the [dashboard](https://yangtianning937.github.io/AutoProduct-Hub/#/). The demo tracks the proposed change. It does not connect to a vehicle.
 
 ![Three Australian variants in the comparison view](docs/screenshots/comparison.png)
 
